@@ -4,7 +4,7 @@ Tags: dark mode, dark theme, prefers-color-scheme, analytics, statistics
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,9 @@ Allow the extra hosts with the `dark_mode_stats_allowed_hosts` filter:
 
 == Changelog ==
 
+= 0.4.0 =
+* Release packaging: one build for WordPress.org, one for direct installs from GitHub. No changes to how the plugin works.
+
 = 0.3.0 =
 * Verdict on the stats page: is a dark theme worth it for your visitors, with the share's 95% confidence range.
 
@@ -97,6 +100,9 @@ Allow the extra hosts with the `dark_mode_stats_allowed_hosts` filter:
 * First version.
 
 == Upgrade Notice ==
+
+= 0.4.0 =
+Packaging only; nothing changes on your site.
 
 = 0.3.0 =
 The stats page now tells you whether a dark theme is worth building.
