@@ -1,6 +1,7 @@
 <?php
 /**
- * "Dashboard → Dark Mode" page: totals and a daily breakdown for a chosen period.
+ * "Dashboard → Dark Mode" page: a verdict on whether a dark theme is worth it,
+ * totals and a daily breakdown for a chosen period.
  *
  * @package Dark_Mode_Stats
  */
@@ -191,10 +192,91 @@ final class Dark_Mode_Stats_Admin {
 		echo '<div class="wrap">';
 		echo '<h1>' . esc_html__( 'Dark Mode Stats', 'dark-mode-stats' ) . '</h1>';
 		self::render_filters( $from, $to, $active );
+		self::render_verdict( $totals['dark'], $total );
 		self::render_summary( $totals, $total );
 		self::render_table( $daily );
 		echo '<p class="description">' . esc_html__( 'A visitor is a browser, counted at most once a day. Visits by users who can edit posts are not counted.', 'dark-mode-stats' ) . '</p>';
 		echo '</div>';
+	}
+
+	/**
+	 * 95% Wilson score interval for a share, in percent.
+	 *
+	 * @param int $part  Successes.
+	 * @param int $total Trials.
+	 * @return array{0:float,1:float} Low and high bound.
+	 */
+	private static function interval( $part, $total ) {
+		$z      = 1.96;
+		$p      = $part / $total;
+		$denom  = 1 + $z * $z / $total;
+		$center = ( $p + $z * $z / ( 2 * $total ) ) / $denom;
+		$margin = $z * sqrt( $p * ( 1 - $p ) / $total + $z * $z / ( 4 * $total * $total ) ) / $denom;
+		return array( max( 0, $center - $margin ) * 100, min( 1, $center + $margin ) * 100 );
+	}
+
+	/**
+	 * The answer to "do my visitors need a dark theme?" for the chosen period.
+	 *
+	 * @param int $dark  Visitors with a dark preference.
+	 * @param int $total All visitors.
+	 */
+	private static function render_verdict( $dark, $total ) {
+		/**
+		 * Minimum visitors before a verdict is shown.
+		 *
+		 * @param int $min Default 100.
+		 */
+		$min = max( 1, (int) apply_filters( 'dark_mode_stats_min_sample', 100 ) );
+
+		if ( $total < $min ) {
+			$class   = 'notice-info';
+			$title   = __( 'Not enough data yet', 'dark-mode-stats' );
+			$message = sprintf(
+				/* translators: 1: visitors counted so far, 2: visitors needed. */
+				__( '%1$s visitors counted in this period. A verdict appears from %2$s visitors; pick a longer period or check back later.', 'dark-mode-stats' ),
+				number_format_i18n( $total ),
+				number_format_i18n( $min )
+			);
+		} else {
+			list( $low, $high ) = self::interval( $dark, $total );
+			$share              = 100 * $dark / $total;
+			$one_in             = $dark ? max( 1, (int) round( $total / $dark ) ) : 0;
+
+			if ( $share >= 30 ) {
+				$class = 'notice-success';
+				$title = __( 'A dark theme is worth it', 'dark-mode-stats' );
+			} elseif ( $share >= 15 ) {
+				$class = 'notice-warning';
+				$title = __( 'A dark theme is worth considering', 'dark-mode-stats' );
+			} else {
+				$class = 'notice-info';
+				$title = __( 'A dark theme is a low priority', 'dark-mode-stats' );
+			}
+
+			$message = sprintf(
+				/* translators: 1: dark share in percent, 2: lower bound, 3: upper bound, 4: number of visitors. */
+				__( '%1$s%% of visitors have dark mode turned on in their system (likely between %2$s%% and %3$s%%, based on %4$s visitors).', 'dark-mode-stats' ),
+				number_format_i18n( $share, 1 ),
+				number_format_i18n( $low, 1 ),
+				number_format_i18n( $high, 1 ),
+				number_format_i18n( $total )
+			);
+			if ( $one_in ) {
+				$message .= ' ' . sprintf(
+					/* translators: %s: N in "one visitor in N". */
+					__( 'With a dark theme, about one visitor in %s would see your site in the colors they chose.', 'dark-mode-stats' ),
+					number_format_i18n( $one_in )
+				);
+			}
+		}
+
+		printf(
+			'<div class="notice %s inline" style="max-width:720px;margin:0 0 16px"><p><strong>%s</strong></p><p>%s</p></div>',
+			esc_attr( $class ),
+			esc_html( $title ),
+			esc_html( $message )
+		);
 	}
 
 	/**

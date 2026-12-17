@@ -3,9 +3,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Dark Mode Stats 0.2.0\n"
+"Project-Id-Version: Dark Mode Stats 0.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dark-mode-stats\n"
-"POT-Creation-Date: 2026-12-17 08:54+0100\n"
+"POT-Creation-Date: 2026-12-17 09:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,53 +14,53 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: includes/class-dark-mode-stats-admin.php:40
+#: includes/class-dark-mode-stats-admin.php:41
 msgid "7 days"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:41
+#: includes/class-dark-mode-stats-admin.php:42
 msgid "30 days"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:42
+#: includes/class-dark-mode-stats-admin.php:43
 msgid "90 days"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:43
+#: includes/class-dark-mode-stats-admin.php:44
 msgid "Year"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:44
+#: includes/class-dark-mode-stats-admin.php:45
 msgid "All time"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:55
+#: includes/class-dark-mode-stats-admin.php:56
 msgid "Dark"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:56
+#: includes/class-dark-mode-stats-admin.php:57
 msgid "Light"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:57
+#: includes/class-dark-mode-stats-admin.php:58
 msgid "No preference"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:67
-#: includes/class-dark-mode-stats-admin.php:103
-#: includes/class-dark-mode-stats-admin.php:192
+#: includes/class-dark-mode-stats-admin.php:68
+#: includes/class-dark-mode-stats-admin.php:104
+#: includes/class-dark-mode-stats-admin.php:193
 msgid "Dark Mode Stats"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:68
+#: includes/class-dark-mode-stats-admin.php:69
 msgid "Dark Mode"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:88
+#: includes/class-dark-mode-stats-admin.php:89
 msgid "Statistics"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:106
+#: includes/class-dark-mode-stats-admin.php:107
 msgid ""
 "When you visit this site, a script checks whether your browser prefers a "
 "dark or light color scheme and sends only that value to this site, at most "
@@ -71,46 +71,86 @@ msgid ""
 msgstr ""
 
 #. translators: %s: percentage number.
-#: includes/class-dark-mode-stats-admin.php:176
+#: includes/class-dark-mode-stats-admin.php:177
 #, php-format
 msgid "%s%%"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:196
+#: includes/class-dark-mode-stats-admin.php:198
 msgid ""
 "A visitor is a browser, counted at most once a day. Visits by users who can "
 "edit posts are not counted."
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:222
+#: includes/class-dark-mode-stats-admin.php:234
+msgid "Not enough data yet"
+msgstr ""
+
+#. translators: 1: visitors counted so far, 2: visitors needed.
+#: includes/class-dark-mode-stats-admin.php:237
+#, php-format
+msgid ""
+"%1$s visitors counted in this period. A verdict appears from %2$s visitors; "
+"pick a longer period or check back later."
+msgstr ""
+
+#: includes/class-dark-mode-stats-admin.php:248
+msgid "A dark theme is worth it"
+msgstr ""
+
+#: includes/class-dark-mode-stats-admin.php:251
+msgid "A dark theme is worth considering"
+msgstr ""
+
+#: includes/class-dark-mode-stats-admin.php:254
+msgid "A dark theme is a low priority"
+msgstr ""
+
+#. translators: 1: dark share in percent, 2: lower bound, 3: upper bound, 4: number of visitors.
+#: includes/class-dark-mode-stats-admin.php:259
+#, php-format
+msgid ""
+"%1$s%% of visitors have dark mode turned on in their system (likely between "
+"%2$s%% and %3$s%%, based on %4$s visitors)."
+msgstr ""
+
+#. translators: %s: N in "one visitor in N".
+#: includes/class-dark-mode-stats-admin.php:268
+#, php-format
+msgid ""
+"With a dark theme, about one visitor in %s would see your site in the colors "
+"they chose."
+msgstr ""
+
+#: includes/class-dark-mode-stats-admin.php:304
 msgid "From"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:227
+#: includes/class-dark-mode-stats-admin.php:309
 msgid "to"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:230
+#: includes/class-dark-mode-stats-admin.php:312
 msgid "Show"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:242
+#: includes/class-dark-mode-stats-admin.php:324
 msgid "Total visitors"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:249
+#: includes/class-dark-mode-stats-admin.php:331
 msgid "No data for this period."
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:252
+#: includes/class-dark-mode-stats-admin.php:334
 msgid "Share of color schemes"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:289
+#: includes/class-dark-mode-stats-admin.php:371
 msgid "Day"
 msgstr ""
 
-#: includes/class-dark-mode-stats-admin.php:293
+#: includes/class-dark-mode-stats-admin.php:375
 msgid "Dark share"
 msgstr ""
 
@@ -123,5 +163,5 @@ msgid "Daily limit reached."
 msgstr ""
 
 #. Description of the plugin
-msgid "Counts how many visitors prefer a dark color scheme (prefers-color-scheme). No cookies, no IP addresses — only daily counters."
+msgid "Find out whether your site needs a dark theme: counts visitors whose system prefers dark mode and tells you if it's worth it. No cookies, no IP addresses."
 msgstr ""

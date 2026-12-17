@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Dark Mode Stats
- * Description:       Counts how many visitors prefer a dark color scheme (prefers-color-scheme). No cookies, no IP addresses — only daily counters.
- * Version:           0.2.0
+ * Description:       Find out whether your site needs a dark theme: counts visitors whose system prefers dark mode and tells you if it's worth it. No cookies, no IP addresses.
+ * Version:           0.3.0
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            kalaganov5
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DARK_MODE_STATS_VERSION', '0.2.0' );
+define( 'DARK_MODE_STATS_VERSION', '0.3.0' );
 define( 'DARK_MODE_STATS_FILE', __FILE__ );
 define( 'DARK_MODE_STATS_PATH', plugin_dir_path( __FILE__ ) );
 

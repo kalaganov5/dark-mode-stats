@@ -1,23 +1,37 @@
 === Dark Mode Stats ===
 Contributors: kalaganov5
-Tags: dark mode, prefers-color-scheme, analytics, statistics, privacy
+Tags: dark mode, dark theme, prefers-color-scheme, analytics, statistics
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-See how many of your visitors prefer a dark color scheme. No cookies, no IP addresses, no third-party services.
+Do your visitors need a dark theme? Find out before you build one. Counts dark-mode users and gives a clear verdict. No cookies, no IP addresses.
 
 == Description ==
 
-Thinking about a dark theme for your site? Dark Mode Stats tells you how many of your visitors actually use one.
+**Should you build a dark theme for your site?** It takes design and development time, and the answer depends on your audience, not on trends. Dark Mode Stats gives you that answer from your own visitors.
 
-A tiny script (under 1 KB) checks the browser's `prefers-color-scheme` setting and reports it to your site at most once a day: dark, light or no preference. You get the numbers under **Dashboard → Dark Mode**.
+Install it on a site that doesn't have a dark theme yet. A tiny script (under 1 KB) checks each visitor's system setting (`prefers-color-scheme`) and reports it at most once a day: dark, light or no preference. Under **Dashboard → Dark Mode** you get a verdict and the numbers behind it.
+
+= The verdict =
+
+* **A dark theme is worth it**: 30% of visitors or more have dark mode on.
+* **Worth considering**: 15–30%.
+* **A low priority**: under 15%.
+* **Not enough data yet**: shown until at least 100 visitors are counted in the chosen period, so you don't decide on noise.
+
+Each verdict shows the dark share with its likely range (95% confidence interval), so you can see how solid the number is, and how many visitors would see your site in the colors they chose. The thresholds are a rough guide; the numbers are yours to judge.
+
+= The numbers =
 
 * Periods: 7, 30 or 90 days, a year, all time, or your own dates.
-* Totals, shares and a day-by-day table.
+* Totals and shares for dark, light and no preference, plus a day-by-day table to see trends.
+
+= Privacy first =
+
 * Only daily counters are stored. No cookies, no IP addresses, no personal data, nothing sent to third parties.
 * One browser is counted at most once a day (the date of the last report is kept in the browser's localStorage).
 * Visits by logged-in users who can edit posts are not counted.
@@ -28,9 +42,17 @@ A tiny script (under 1 KB) checks the browser's `prefers-color-scheme` setting a
 
 1. In the admin, go to Plugins → Add New, search for "Dark Mode Stats" and click Install Now. Or upload the `dark-mode-stats` folder to `/wp-content/plugins/`.
 2. Activate the plugin.
-3. Open Dashboard → Dark Mode. Numbers appear as visitors arrive.
+3. Open Dashboard → Dark Mode. Give it a week or two: the verdict appears once at least 100 visitors are counted.
 
 == Frequently Asked Questions ==
+
+= My site already has a dark theme. Is this still useful? =
+
+Yes: it shows how many visitors actually get it through their system setting. But the main purpose is to decide whether to build one.
+
+= Where do the 15% and 30% thresholds come from? =
+
+They are a practical rule of thumb, not a standard. If a dark theme matters more or less for your audience (for example, a developer tool vs. a recipe blog), read the share and its range directly. The minimum sample can be changed with the `dark_mode_stats_min_sample` filter.
 
 = Do I need a cookie banner or consent for this plugin? =
 
@@ -56,9 +78,12 @@ Allow the extra hosts with the `dark_mode_stats_allowed_hosts` filter:
 
 == Screenshots ==
 
-1. Statistics page: totals, shares and the daily breakdown.
+1. Statistics page: the verdict, totals, shares and the daily breakdown.
 
 == Changelog ==
+
+= 0.3.0 =
+* Verdict on the stats page: is a dark theme worth it for your visitors, with the share's 95% confidence range.
 
 = 0.2.0 =
 * All strings translatable; English source strings, Russian translation bundled.
@@ -72,6 +97,9 @@ Allow the extra hosts with the `dark_mode_stats_allowed_hosts` filter:
 * First version.
 
 == Upgrade Notice ==
+
+= 0.3.0 =
+The stats page now tells you whether a dark theme is worth building.
 
 = 0.2.0 =
 Translatable interface, protection against cross-site hits, one less database query per page.
